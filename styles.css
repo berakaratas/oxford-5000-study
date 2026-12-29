@@ -146,6 +146,7 @@ html, body {
   font-size: 13px;
   font-weight: 600;
   font-family: inherit;
+  text-decoration: none;
   cursor: pointer;
   transition: background 0.16s, border-color 0.16s, transform 0.12s;
   box-shadow: var(--shadow-sm);
