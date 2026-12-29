@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oxford 5000 Kelime Stüdyosu — B2–C1</title>
+  <meta name="theme-color" content="#2563eb" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Oxford 5000" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">Ox</div>
+        <div class="brand-text">
+          <h1>Oxford 5000 Stüdyo</h1>
+          <p id="subtitleStats">B2–C1 • 2.000 kelime yükleniyor...</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="icon-btn" id="openAddWordBtn" title="Kendi kelimeni ekle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+          <span class="btn-label">Kelime Ekle</span>
+        </button>
+        <button class="icon-btn" id="openSettingsBtn" title="Ses ve görünüm ayarları">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+        <button class="icon-btn" id="themeToggleBtn" title="Açık / koyu tema">
+          <svg id="themeIconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg id="themeIconMoon" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Progress Strip -->
+    <section class="stats-strip" aria-label="İlerleme özeti">
+      <div class="stat-pills">
+        <button class="stat-pill" data-quick-filter="all">
+          <span class="dot dot-all"></span>
+          <span class="stat-label">Toplam</span>
+          <strong id="statTotal">0</strong>
+        </button>
+        <button class="stat-pill" data-quick-filter="learned">
+          <span class="dot dot-learned"></span>
+          <span class="stat-label">Öğrenildi</span>
+          <strong id="statLearned">0</strong>
+        </button>
+        <button class="stat-pill" data-quick-filter="review">
+          <span class="dot dot-review"></span>
+          <span class="stat-label">Tekrar</span>
+          <strong id="statReview">0</strong>
+        </button>
+        <button class="stat-pill" data-quick-filter="favorite">
+          <span class="dot dot-fav"></span>
+          <span class="stat-label">Favori</span>
+          <strong id="statFav">0</strong>
+        </button>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+        </div>
+        <span class="progress-pct" id="progressPct">%0</span>
+      </div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav class="mode-nav" aria-label="Çalışma modları">
+      <button class="mode-tab active" data-mode="flashcard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>
+        <span>Kartlar</span>
+      </button>
+      <button class="mode-tab" data-mode="fill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M8 16l4-12 4 12"/><path d="M9.5 12h5"/></svg>
+        <span>Boşluk Doldur</span>
+      </button>
+      <button class="mode-tab" data-mode="speak">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+        <span>Sesli Çalış</span>
+      </button>
+      <button class="mode-tab" data-mode="sentence">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        <span>Cümle Kur</span>
+      </button>
+      <button class="mode-tab" data-mode="list">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        <span>Kelime Listesi</span>
+      </button>
+    </nav>
+
+    <!-- Active Deck Filter Bar (shown in study modes) -->
+    <section class="deck-bar" id="deckBar">
+      <div class="deck-filters">
+        <select id="filterSelect" aria-label="Kelime grubu">
+          <option value="all">Tüm Kelimeler</option>
+          <option value="unseen">Henüz Çalışılmayanlar</option>
+          <option value="review">Tekrar Listesi</option>
+          <option value="favorite">Favorilerim</option>
+          <option value="learned">Öğrenilenler</option>
+          <option value="sentences">Cümle Yazdıklarım</option>
+        </select>
+        <select id="levelSelect" aria-label="Seviye">
+          <option value="all">Seviye: Tümü</option>
+          <option value="B2">B2</option>
+          <option value="C1">C1</option>
+          <option value="B1">B1</option>
+        </select>
+        <select id="sortSelect" aria-label="Sıralama">
+          <option value="az">Sıra: A–Z</option>
+          <option value="reviewFirst">Tekrar Öncelikli</option>
+          <option value="shuffle">Karışık</option>
+        </select>
+        <button class="chip-btn" id="reshuffleBtn" title="Listeyi yeniden karıştır">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+          <span>Karıştır</span>
+        </button>
+      </div>
+      <div class="deck-counter">
+        <span id="deckPosition">0 / 0</span>
+        <span class="session-badge" id="todayBadge" title="Bugün çalıştığın kelime sayısı">Bugün: 0</span>
+      </div>
+    </section>
+
+    <!-- Main Stage -->
+    <main class="stage">
+      <!-- Empty State -->
+      <div class="empty-state hidden" id="emptyState">
+        <div class="empty-icon">📚</div>
+        <h2>Bu filtrede kelime bulunamadı</h2>
+        <p id="emptyDesc">Farklı bir filtre seçebilir veya kelime ekleyebilirsin.</p>
+        <button class="btn btn-primary" id="resetFilterBtn">Tüm Kelimeleri Göster</button>
+      </div>
+
+      <!-- 1. FLASHCARD MODE -->
+      <section class="mode-view" id="viewFlashcard">
+        <div class="flashcard-scene">
+          <div class="flashcard" id="flashcard" role="button" tabindex="0" aria-label="Kartı çevirmek için tıkla veya Boşluk tuşuna bas">
+            <!-- FRONT -->
+            <div class="card-face card-front">
+              <div class="card-top">
+                <div class="card-badges">
+                  <span class="badge badge-pos" id="fcPos">v.</span>
+                  <span class="badge badge-level" id="fcLevel">C1</span>
+                  <span class="badge badge-status hidden" id="fcStatusBadge"></span>
+                </div>
+                <button class="fav-star-btn" id="fcFavBtnTop" title="Favorilere ekle (F)" aria-label="Favorilere ekle">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </button>
+              </div>
+
+              <div class="card-center">
+                <div class="word-display" id="fcWord">abolish</div>
+                <div class="audio-row">
+                  <button class="audio-btn" id="fcSpeakBtn" type="button" title="İngilizce telaffuzunu dinle (D)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                    <span>Dinle</span>
+                  </button>
+                  <button class="audio-btn audio-btn-soft" id="fcSpeakSlowBtn" type="button" title="Yavaş telaffuz dinle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                    <span>Yavaş</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="card-hint">Türkçe anlamını görmek için karta dokun veya <kbd>Boşluk</kbd></div>
+            </div>
+
+            <!-- BACK -->
+            <div class="card-face card-back">
+              <div class="card-top">
+                <div class="card-badges">
+                  <span class="badge badge-word-mini" id="fcWordBack">abolish</span>
+                  <span class="badge badge-pos" id="fcPosBack">v.</span>
+                  <span class="badge badge-level" id="fcLevelBack">C1</span>
+                </div>
+                <button class="audio-mini-btn" id="fcSpeakBackBtn" type="button" title="Kelimeyi dinle">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                </button>
+              </div>
+
+              <div class="card-back-body">
+                <div class="meaning-label">Türkçe Anlamı</div>
+                <div class="meaning-display" id="fcMeaning">yürürlükten kaldırmak</div>
+
+                <div class="example-box">
+                  <div class="example-head">
+                    <span>Örnek Cümle</span>
+                    <button class="inline-listen-btn" id="fcSpeakExampleBtn" type="button">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                      Dinle
+                    </button>
+                  </div>
+                  <p class="example-text" id="fcExample"></p>
+                </div>
+
+                <div class="user-sentence-box hidden" id="fcUserSentenceWrap">
+                  <div class="example-head">
+                    <span>Senin Cümlen</span>
+                    <button class="inline-listen-btn" id="fcSpeakUserExBtn" type="button">Dinle</button>
+                  </div>
+                  <p class="user-sentence-text" id="fcUserSentence"></p>
+                </div>
+              </div>
+
+              <div class="card-hint">Ön yüze dönmek için tekrar dokun</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Status Actions -->
+        <div class="action-bar">
+          <button class="action-btn action-review" id="btnMarkReview" title="Tekrar karşıma çıkart (R)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            <span>Tekrar Karşıma Çıkart</span>
+          </button>
+          <button class="action-btn action-fav" id="btnMarkFav" title="Favorilere ekle (F)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span id="btnMarkFavText">Favorilere Ekle</span>
+          </button>
+          <button class="action-btn action-learned" id="btnMarkLearned" title="Öğrenildi olarak işaretle (O)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            <span>Öğrenildi</span>
+          </button>
+        </div>
+
+        <!-- Prev / Next -->
+        <div class="nav-row">
+          <button class="nav-btn" id="fcPrevBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            <span>Önceki</span>
+          </button>
+          <div class="quick-jump">
+            <button class="link-btn" id="jumpFillBtn">Boşluk Doldur</button>
+            <span>•</span>
+            <button class="link-btn" id="jumpSpeakBtn">Sesli Çalış</button>
+            <span>•</span>
+            <button class="link-btn" id="jumpSentenceBtn">Cümle Kur</button>
+          </div>
+          <button class="nav-btn nav-btn-primary" id="fcNextBtn">
+            <span>Sonraki</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+
+        <p class="shortcuts-note">Kısayollar: <kbd>Boşluk</kbd> çevir · <kbd>←</kbd> <kbd>→</kbd> geçiş · <kbd>D</kbd> dinle · <kbd>F</kbd> favori · <kbd>R</kbd> tekrar · <kbd>O</kbd> öğrenildi</p>
+      </section>
+
+      <!-- 2. FILL-IN-THE-BLANK MODE -->
+      <section class="mode-view hidden" id="viewFill">
+        <div class="study-card">
+          <div class="study-card-header">
+            <div class="segmented" role="tablist" aria-label="Boşluk doldurma türü">
+              <button class="seg-btn active" data-fill-type="letters">Harf Tamamlama</button>
+              <button class="seg-btn" data-fill-type="cloze">Cümle İçi Boşluk</button>
+            </div>
+            <div class="difficulty-wrap" id="fillDifficultyWrap">
+              <select id="fillDifficulty" aria-label="Zorluk">
+                <option value="0.35">Kolay (%35 gizli)</option>
+                <option value="0.55" selected>Orta (%55 gizli)</option>
+                <option value="0.8">Zor (%80 gizli)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="card-badges" style="justify-content:center; margin-top: 4px;">
+            <span class="badge badge-pos" id="fillPos">v.</span>
+            <span class="badge badge-level" id="fillLevel">C1</span>
+          </div>
+
+          <div class="prompt-meaning" id="fillMeaning">yürürlükten kaldırmak</div>
+
+          <div class="audio-row" style="justify-content:center; margin-bottom: 18px;">
+            <button class="audio-btn audio-btn-soft" id="fillSpeakBtn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              <span>Telaffuzu Dinle</span>
+            </button>
+            <button class="audio-btn audio-btn-soft" id="fillHintBtn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.4 1 2.3h6c0-.9.3-1.7 1-2.3A7 7 0 0 0 12 2z"/></svg>
+              <span>İpucu Al</span>
+            </button>
+          </div>
+
+          <!-- Letter Tiles Mode -->
+          <div id="fillLettersArea">
+            <div class="letter-slots" id="letterSlots"></div>
+          </div>
+
+          <!-- Sentence Cloze Mode -->
+          <div id="fillClozeArea" class="hidden">
+            <p class="cloze-sentence" id="clozeSentence"></p>
+            <div class="cloze-input-row">
+              <input type="text" id="clozeInput" placeholder="Boşluğa gelecek kelimeyi yaz..." autocomplete="off" spellcheck="false" />
+            </div>
+          </div>
+
+          <div class="feedback-banner hidden" id="fillFeedback"></div>
+
+          <div class="study-controls">
+            <button class="btn btn-secondary" id="fillSkipBtn">Atla</button>
+            <button class="btn btn-ghost" id="fillShowAnswerBtn">Cevabı Göster</button>
+            <button class="btn btn-primary" id="fillCheckBtn">Kontrol Et</button>
+            <button class="btn btn-primary hidden" id="fillNextBtn">Sonraki Kelime →</button>
+          </div>
+
+          <div class="mini-status-row" id="fillStatusRow"></div>
+        </div>
+      </section>
+
+      <!-- 3. SPEAKING / VOICE MODE -->
+      <section class="mode-view hidden" id="viewSpeak">
+        <div class="study-card">
+          <div class="study-card-header">
+            <div class="segmented" role="tablist" aria-label="Sesli çalışma türü">
+              <button class="seg-btn active" data-speak-type="word">Gör &amp; Söyle</button>
+              <button class="seg-btn" data-speak-type="recall">Türkçesinden Söyle</button>
+              <button class="seg-btn" data-speak-type="inSentence">Cümlede Söyle</button>
+            </div>
+          </div>
+
+          <div class="card-badges" style="justify-content:center; margin-top: 8px;">
+            <span class="badge badge-pos" id="speakPos">v.</span>
+            <span class="badge badge-level" id="speakLevel">C1</span>
+          </div>
+
+          <div class="speak-prompt">
+            <div class="word-display" id="speakTarget">abolish</div>
+            <div class="prompt-meaning-sub" id="speakMeaning">yürürlükten kaldırmak</div>
+            <p class="speak-instruction" id="speakInstruction">Mikrofona bas ve kelimeyi İngilizce olarak sesli söyle.</p>
+          </div>
+
+          <div class="mic-stage">
+            <button class="mic-btn" id="micBtn" type="button" aria-label="Konuşmaya başla">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+            </button>
+            <div class="mic-state" id="micState">Konuşmak için mikrofona bas</div>
+          </div>
+
+          <div class="audio-row" style="justify-content:center; margin-top: 6px;">
+            <button class="audio-btn audio-btn-soft" id="speakListenBtn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              <span>Doğrusunu Dinle</span>
+            </button>
+            <button class="audio-btn audio-btn-soft" id="speakSlowBtn" type="button">
+              <span>Yavaş Dinle</span>
+            </button>
+            <button class="audio-btn audio-btn-soft hidden" id="speakRevealBtn" type="button">
+              <span>Kelimeyi Göster</span>
+            </button>
+          </div>
+
+          <div class="transcript-box hidden" id="transcriptBox">
+            <span class="transcript-label">Duyulan:</span>
+            <span class="transcript-text" id="transcriptText"></span>
+          </div>
+
+          <div class="feedback-banner hidden" id="speakFeedback"></div>
+
+          <div class="browser-warning hidden" id="speechUnsupported">
+            Bu tarayıcıda ses tanıma (SpeechRecognition) desteklenmiyor. Chrome veya Edge kullanabilir, ya da kelimeyi dinleyip yüksek sesle tekrar ederek kendin değerlendirebilirsin.
+          </div>
+
+          <div class="study-controls">
+            <button class="btn btn-secondary" id="speakPrevBtn">← Önceki</button>
+            <button class="btn btn-ghost" id="speakSelfCheckBtn">Kendim Söyledim ✓</button>
+            <button class="btn btn-primary" id="speakNextBtn">Sonraki Kelime →</button>
+          </div>
+
+          <div class="mini-status-row" id="speakStatusRow"></div>
+        </div>
+      </section>
+
+      <!-- 4. SENTENCE PRACTICE MODE -->
+      <section class="mode-view hidden" id="viewSentence">
+        <div class="study-card">
+          <div class="card-badges" style="justify-content:center;">
+            <span class="badge badge-pos" id="sentPos">v.</span>
+            <span class="badge badge-level" id="sentLevel">C1</span>
+          </div>
+
+          <div class="word-display" id="sentWord">abolish</div>
+          <div class="prompt-meaning-sub" id="sentMeaning">yürürlükten kaldırmak</div>
+
+          <div class="audio-row" style="justify-content:center; margin-bottom: 18px;">
+            <button class="audio-btn audio-btn-soft" id="sentListenWordBtn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              <span>Kelimeyi Dinle</span>
+            </button>
+            <button class="audio-btn audio-btn-soft" id="sentToggleExampleBtn" type="button">
+              <span>Örnek Cümleyi Göster</span>
+            </button>
+          </div>
+
+          <div class="example-box hidden" id="sentExampleBox" style="margin-bottom: 18px;">
+            <div class="example-head">
+              <span>Örnek Kullanım</span>
+              <button class="inline-listen-btn" id="sentListenExampleBtn" type="button">Dinle</button>
+            </div>
+            <p class="example-text" id="sentExampleText"></p>
+          </div>
+
+          <label class="field-label" for="sentInput">Bu kelimeyi kullanarak kendi İngilizce cümleni yaz:</label>
+          <textarea id="sentInput" class="sentence-textarea" rows="3" placeholder="Örn: The city plans to abolish plastic bags next year."></textarea>
+
+          <div class="feedback-banner hidden" id="sentFeedback"></div>
+
+          <div class="study-controls">
+            <button class="btn btn-secondary" id="sentPrevBtn">← Önceki</button>
+            <button class="btn btn-ghost" id="sentReadMineBtn">Cümlemi Dinle</button>
+            <button class="btn btn-primary" id="sentSaveBtn">Kontrol Et &amp; Kaydet</button>
+            <button class="btn btn-primary" id="sentNextBtn">Sonraki →</button>
+          </div>
+
+          <div class="saved-sentences hidden" id="savedSentencesBox">
+            <div class="example-head">
+              <span>Kayıtlı Cümlen</span>
+              <button class="inline-listen-btn" id="sentDeleteSavedBtn" type="button" style="color: var(--review)">Sil</button>
+            </div>
+            <p id="savedSentenceText"></p>
+          </div>
+
+          <div class="mini-status-row" id="sentStatusRow"></div>
+        </div>
+      </section>
+
+      <!-- 5. WORD LIST VIEW -->
+      <section class="mode-view hidden" id="viewList">
+        <div class="list-toolbar">
+          <div class="search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="listSearchInput" placeholder="İngilizce veya Türkçe kelime ara..." />
+          </div>
+          <div class="list-filter-pills">
+            <button class="list-pill active" data-list-filter="all">Tümü <span id="lcAll">0</span></button>
+            <button class="list-pill" data-list-filter="favorite">Favori <span id="lcFav">0</span></button>
+            <button class="list-pill" data-list-filter="review">Tekrar <span id="lcRev">0</span></button>
+            <button class="list-pill" data-list-filter="learned">Öğrenildi <span id="lcLearned">0</span></button>
+            <button class="list-pill" data-list-filter="unseen">Yeni <span id="lcUnseen">0</span></button>
+            <button class="list-pill" data-list-filter="sentences">Cümlelerim <span id="lcSent">0</span></button>
+          </div>
+          <div class="list-right-controls">
+            <select id="listLevelSelect" aria-label="Liste seviyesi">
+              <option value="all">Tümü (B2+C1)</option>
+              <option value="B2">B2</option>
+              <option value="C1">C1</option>
+              <option value="B1">B1</option>
+            </select>
+            <button class="btn btn-primary btn-sm" id="studyThisListBtn">Bu Listeyi Çalış</button>
+          </div>
+        </div>
+
+        <div class="list-summary" id="listSummary">0 kelime gösteriliyor</div>
+        <div class="word-list" id="wordListContainer"></div>
+        <div class="list-more-wrap">
+          <button class="btn btn-secondary hidden" id="loadMoreBtn">Daha Fazla Göster</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Add Custom Word Modal -->
+  <div class="modal-backdrop hidden" id="addWordModal" role="dialog" aria-modal="true" aria-labelledby="addWordTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="addWordTitle">Kendi Kelimeni Ekle</h2>
+        <button class="icon-btn" id="closeAddWordBtn" aria-label="Kapat">✕</button>
+      </div>
+      <form id="addWordForm" class="modal-form">
+        <div class="form-row">
+          <label>
+            <span>İngilizce Kelime *</span>
+            <input type="text" id="newWordEn" required placeholder="ör. resilient" />
+          </label>
+          <div class="form-two">
+            <label>
+              <span>Tür</span>
+              <input type="text" id="newWordPos" value="adj." placeholder="v. / n. / adj." />
+            </label>
+            <label>
+              <span>Seviye</span>
+              <select id="newWordLevel">
+                <option value="B2">B2</option>
+                <option value="C1">C1</option>
+                <option value="B1">B1</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <label>
+          <span>Türkçe Anlamı *</span>
+          <input type="text" id="newWordTr" required placeholder="ör. dayanıklı, çabuk toparlanan" />
+        </label>
+        <label>
+          <span>Örnek Cümle</span>
+          <textarea id="newWordEx" rows="2" placeholder="ör. Children are remarkably resilient."></textarea>
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="cancelAddWordBtn">İptal</button>
+          <button type="submit" class="btn btn-primary">Kaydet</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal-backdrop hidden" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="settingsTitle">Ses ve Çalışma Ayarları</h2>
+        <button class="icon-btn" id="closeSettingsBtn" aria-label="Kapat">✕</button>
+      </div>
+      <div class="modal-form">
+        <label>
+          <span>İngilizce Ses / Aksan</span>
+          <select id="voiceSelect">
+            <option value="">Varsayılan İngilizce Ses</option>
+          </select>
+        </label>
+        <label>
+          <span>Normal Okuma Hızı: <strong id="speechRateVal">0.95x</strong></span>
+          <input type="range" id="speechRateRange" min="0.65" max="1.25" step="0.05" value="0.95" />
+        </label>
+        <label class="toggle-row">
+          <span>Kart değişince kelimeyi otomatik seslendir</span>
+          <input type="checkbox" id="autoSpeakToggle" />
+        </label>
+        <label class="toggle-row">
+          <span>"Öğrenildi" işaretleyince sonraki karta otomatik geç</span>
+          <input type="checkbox" id="autoAdvanceToggle" checked />
+        </label>
+        <div class="settings-test">
+          <button type="button" class="btn btn-secondary btn-sm" id="testVoiceBtn">Sesi Test Et ("pronunciation")</button>
+        </div>
+        <hr class="modal-divider" />
+        <div class="danger-row">
+          <div>
+            <strong>İlerlemeyi Sıfırla</strong>
+            <p class="muted-small">Tüm favori, öğrenildi, tekrar ve yazdığın cümleleri siler.</p>
+          </div>
+          <button type="button" class="btn btn-danger btn-sm" id="resetProgressBtn">Sıfırla</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Word Data (All 8 pages of Oxford 5000 B2-C1 PDF) -->
+  <script src="data/words-p1.js"></script>
+  <script src="data/words-p2.js"></script>
+  <script src="data/words-p3.js"></script>
+  <script src="data/words-p4.js"></script>
+  <script src="data/words-p5.js"></script>
+  <script src="data/words-p6.js"></script>
+  <script src="data/words-p7.js"></script>
+  <script src="data/words-p8.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
